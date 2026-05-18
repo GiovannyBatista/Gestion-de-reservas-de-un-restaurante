@@ -31,7 +31,7 @@ def get_sessions():
                     nombre
                 )
             """)
-            .order("id_sesion", desc=False)
+            .order("id_sesion", desc=True)
             .execute()
 
         )

@@ -129,6 +129,7 @@ def mesa_card(page, cards_grid, mesa_num: int, ubicacion: str, capacidad: int):
         
     )
 
+
     return ft.Container(
         
         padding=20,
@@ -288,6 +289,25 @@ def open_client_dialog(page: ft.Page, tittle: str, btn_name: str, cards_grid: ft
     # Abrir dialog
     dialog.open = True
     page.update()
+    
+def build_add_button(page, cards_grid):
+        return ft.Container(
+            border_radius=20,
+            bgcolor=COLOR_WP,
+            alignment=ft.Alignment.CENTER,
+            border=ft.Border.all(width=2, color=COLOR_PRIMARY),
+            content=ft.IconButton(
+                icon=ft.Icons.ADD,
+                icon_size=60,
+                icon_color=COLOR_PRIMARY,
+                on_click=lambda e: open_client_dialog(
+                    page,
+                    tittle="Crear Nueva Mesa",
+                    btn_name="Crear mesa",
+                    cards_grid=cards_grid
+                )
+            )
+        )
 
 def load_cards(page: ft.Page, cards_grid: ft.GridView):
 
@@ -306,23 +326,7 @@ def load_cards(page: ft.Page, cards_grid: ft.GridView):
             for mesa in mesas
         ],
 
-        ft.Container(
-            border_radius=20,
-            bgcolor=COLOR_WP,
-            alignment=ft.Alignment.CENTER,
-
-            border=ft.Border.all(
-                width=2,
-                color=COLOR_PRIMARY
-            ),
-
-            content=ft.IconButton(
-                icon=ft.Icons.ADD,
-                icon_size=60,
-                icon_color=COLOR_PRIMARY,
-                on_click=lambda e:open_client_dialog(page,tittle="Crear Nueva Mesa", btn_name="Crear mesa", cards_grid=cards_grid)
-            )
-        )
+        build_add_button(page, cards_grid)
     ]
 
     page.update()

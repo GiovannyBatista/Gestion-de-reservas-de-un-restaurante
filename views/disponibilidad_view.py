@@ -11,7 +11,7 @@ from config.theme import (
 )
 
 from component.side_bar import build_side_bar
-from config.disponibilidad_config import load_cards, mesa_card
+from config.disponibilidad_config import load_cards, mesa_card, build_add_button
 from config.db_disponibilidad import get_mesas
 
 
@@ -40,7 +40,8 @@ def build_disponibilidad_view(page: ft.Page) -> ft.Row:
                     capacidad=mesa["capacidad"]
                 )
                 for mesa in mesas_filtradas
-            ]
+            ],
+            build_add_button(page, cards_grid)
         ]
 
         page.update()
